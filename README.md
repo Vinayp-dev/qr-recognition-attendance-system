@@ -1,50 +1,61 @@
-# Attendance QR Code System
+# QR Code Attendance System
 
-## Project Overview
-This project is a QR Code Attendance System that allows students to mark their attendance by scanning QR codes associated with their subjects. The application uses a webcam to scan QR codes and records attendance in a MySQL database.
+A Java-based attendance application that uses QR codes and a webcam to record student attendance against a subject in a MySQL database.
 
-## Key Components
-- **AttendanceApp.java**: The main application that provides the user interface for scanning QR codes and marking attendance.
-- **MarkAttendanceServlet.java**: A servlet that handles the marking of attendance by inserting student and subject IDs into the database.
-- **QrScanner.java**: A utility class that manages the webcam and scans QR codes.
-- **QrGenerator.java**: A utility class that generates QR codes for subject IDs.
-- **QrDecoder.java**: A utility class that decodes QR code images to retrieve the subject IDs.
+## Features
 
-## Database Schema
-The `attendance` table in the MySQL database has the following structure:
-```
-+------------+-----------+------+-----+---------+----------------+
-| Field      | Type      | Null | Key | Default | Extra          |
-+------------+-----------+------+-----+---------+----------------+
-| id         | int       | NO   | PRI | NULL    | auto_increment |
-| student_id | int       | YES  | MUL | NULL    |                |
-| subject_id | int       | YES  | MUL | NULL    |                |
-+------------+-----------+------+-----+---------+----------------+
-```
+- Capture a student's roll number through the application interface.
+- Scan a subject QR code using a webcam.
+- Decode the QR code to obtain the subject identifier.
+- Validate the subject against the application's configured subjects.
+- Submit the student and subject identifiers to a servlet.
+- Persist attendance records in MySQL and provide success/error feedback.
 
-## Workflow
-1. **User Interface**: The application starts and displays a user interface for entering the student roll number and scanning QR codes.
-2. **Scanning QR Codes**: When the "Scan QR Code" button is clicked, the webcam activates, and the application attempts to scan a QR code.
-3. **Validating QR Code**: If a QR code is detected, the application retrieves the subject ID from the QR code.
-4. **Checking Validity**: The application checks if the scanned subject ID is valid by comparing it against a predefined list of subjects stored in a map.
-5. **Marking Attendance**: If valid, the application marks the attendance by sending the student ID and subject ID to the `MarkAttendanceServlet`, which inserts the data into the database.
-6. **Feedback**: The user receives feedback on whether the attendance was marked successfully or if there was an error.
+## Main components
 
-## Setup Instructions
-1. Clone the repository to your local machine.
-2. Ensure you have Java and Gradle installed.
-3. Set up a MySQL database and create the `attendance` table with the appropriate schema.
-4. Update the database connection string in `MarkAttendanceServlet.java` as needed.
-5. Run the application using Gradle:
-   ```bash
-   ./gradlew runAttendanceApp
-   ```
+| Component | Responsibility |
+|---|---|
+| `AttendanceApp.java` | User interface and attendance workflow. |
+| `QrScanner.java` | Webcam-based QR scanning. |
+| `QrGenerator.java` | QR code generation. |
+| `QrDecoder.java` | QR image decoding. |
+| `MarkAttendanceServlet.java` | Server-side attendance persistence. |
 
-## Usage Instructions
-1. Open the application.
-2. Enter your roll number in the provided field.
-3. Click the "Scan QR Code" button to activate the webcam and scan the QR code.
-4. The application will display whether the attendance was marked successfully or if there was an error.
+## Database
 
-## License
-This project is licensed under the MIT License.
+The documented `attendance` table contains:
+
+| Column | Purpose |
+|---|---|
+| `id` | Auto-increment primary key. |
+| `student_id` | Student identifier. |
+| `subject_id` | Subject identifier. |
+
+## Requirements
+
+- Java JDK
+- MySQL
+- A webcam
+- A servlet container / compatible Java web runtime
+- The QR and webcam libraries used by the source
+
+## Setup
+
+1. Clone the repository.
+2. Create the MySQL database and the `attendance` table.
+3. Configure the database connection used by `MarkAttendanceServlet.java`.
+4. Ensure the required Java libraries and servlet runtime are available.
+5. Build and deploy the application using the build configuration included in the repository.
+
+The original project notes refer to a Gradle task named `runAttendanceApp`; check the Gradle files in your checkout to confirm the task is available.
+
+## Usage
+
+1. Launch the application.
+2. Enter the student's roll number.
+3. Scan the QR code for the relevant subject.
+4. Review the attendance confirmation or error message.
+
+## Scope
+
+An academic project demonstrating QR-based identification, webcam integration, Java application components and database-backed attendance recording. It is not intended to replace a hardened institutional attendance platform without additional authentication and security controls.
